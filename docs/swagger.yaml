@@ -1,0 +1,749 @@
+definitions:
+  game-backend-platform_internal_identity_dto.LoginRequest:
+    properties:
+      email_or_username:
+        type: string
+      password:
+        type: string
+    required:
+    - email_or_username
+    - password
+    type: object
+  game-backend-platform_internal_identity_dto.LoginResponse:
+    properties:
+      access_expires_at:
+        type: string
+      access_token:
+        type: string
+      refresh_expires_at:
+        type: string
+      refresh_token:
+        type: string
+      token_type:
+        type: string
+      user:
+        properties:
+          email:
+            type: string
+          id:
+            type: string
+          username:
+            type: string
+        type: object
+    type: object
+  game-backend-platform_internal_identity_dto.LogoutRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  game-backend-platform_internal_identity_dto.LogoutResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  game-backend-platform_internal_identity_dto.MeResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      username:
+        type: string
+    type: object
+  game-backend-platform_internal_identity_dto.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  game-backend-platform_internal_identity_dto.RefreshTokenResponse:
+    properties:
+      access_expires_at:
+        type: string
+      access_token:
+        type: string
+      refresh_expires_at:
+        type: string
+      refresh_token:
+        type: string
+      token_type:
+        type: string
+    type: object
+  game-backend-platform_internal_identity_dto.RegisterRequest:
+    properties:
+      display_name:
+        maxLength: 30
+        minLength: 3
+        type: string
+      email:
+        type: string
+      password:
+        minLength: 6
+        type: string
+      username:
+        maxLength: 30
+        minLength: 3
+        type: string
+    required:
+    - display_name
+    - email
+    - password
+    - username
+    type: object
+  game-backend-platform_internal_identity_dto.RegisterResponse:
+    properties:
+      display_name:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      username:
+        type: string
+    type: object
+  game-backend-platform_internal_inventory_dto.AddItemRequest:
+    properties:
+      item_id:
+        type: string
+      item_name:
+        type: string
+      item_type:
+        type: string
+      quantity:
+        minimum: 1
+        type: integer
+    required:
+    - item_id
+    - item_name
+    - item_type
+    - quantity
+    type: object
+  game-backend-platform_internal_inventory_dto.GetInventoryResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/game-backend-platform_internal_inventory_dto.InventoryItemResponse'
+        type: array
+      user_id:
+        type: string
+    type: object
+  game-backend-platform_internal_inventory_dto.InventoryItemResponse:
+    properties:
+      id:
+        type: string
+      item_id:
+        type: string
+      item_name:
+        type: string
+      item_type:
+        type: string
+      quantity:
+        type: integer
+    type: object
+  game-backend-platform_internal_inventory_dto.ItemActionResponse:
+    properties:
+      item_id:
+        type: string
+      message:
+        type: string
+      quantity:
+        type: integer
+    type: object
+  game-backend-platform_internal_inventory_dto.UpdateItemQuantityRequest:
+    properties:
+      quantity:
+        minimum: 0
+        type: integer
+    required:
+    - quantity
+    type: object
+  game-backend-platform_internal_profile_dto.AddXPRequest:
+    properties:
+      amount:
+        minimum: 1
+        type: integer
+    required:
+    - amount
+    type: object
+  game-backend-platform_internal_profile_dto.AddXPResponse:
+    properties:
+      avatar_url:
+        type: string
+      display_name:
+        type: string
+      level:
+        type: integer
+      message:
+        type: string
+      user_id:
+        type: string
+      xp:
+        type: integer
+    type: object
+  game-backend-platform_internal_profile_dto.ProfileResponse:
+    properties:
+      avatar_url:
+        type: string
+      display_name:
+        type: string
+      level:
+        type: integer
+      user_id:
+        type: string
+      xp:
+        type: integer
+    type: object
+  game-backend-platform_internal_profile_dto.UpdateProfileRequest:
+    properties:
+      avatar_url:
+        type: string
+      display_name:
+        maxLength: 30
+        minLength: 3
+        type: string
+    required:
+    - display_name
+    type: object
+  game-backend-platform_internal_profile_dto.UpdateProfileResponse:
+    properties:
+      avatar_url:
+        type: string
+      display_name:
+        type: string
+      level:
+        type: integer
+      message:
+        type: string
+      user_id:
+        type: string
+      xp:
+        type: integer
+    type: object
+  game-backend-platform_internal_save_dto.GetSaveResponse:
+    properties:
+      last_saved_at:
+        type: string
+      save_data: {}
+      user_id:
+        type: string
+    type: object
+  game-backend-platform_internal_save_dto.UpdateSaveRequest:
+    properties:
+      save_data:
+        additionalProperties: true
+        type: object
+    required:
+    - save_data
+    type: object
+  game-backend-platform_internal_save_dto.UpdateSaveResponse:
+    properties:
+      last_saved_at:
+        type: string
+      message:
+        type: string
+      save_data: {}
+      user_id:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and return access and refresh tokens
+      parameters:
+      - description: Login request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_identity_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_identity_dto.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login user
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Delete refresh token from Redis
+      parameters:
+      - description: Logout request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_identity_dto.LogoutRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_identity_dto.LogoutResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Logout user
+      tags:
+      - auth
+  /auth/me:
+    get:
+      consumes:
+      - application/json
+      description: Return the currently authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_identity_dto.MeResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get current user
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Exchange refresh token for a new access token and refresh token
+      parameters:
+      - description: Refresh token request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_identity_dto.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_identity_dto.RefreshTokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Refresh access token
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new player account and default profile
+      parameters:
+      - description: Register request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_identity_dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_identity_dto.RegisterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register a new user
+      tags:
+      - auth
+  /inventory:
+    get:
+      consumes:
+      - application/json
+      description: Return all inventory items for the logged-in player
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_inventory_dto.GetInventoryResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get inventory
+      tags:
+      - inventory
+  /inventory/items:
+    post:
+      consumes:
+      - application/json
+      description: Add a new item or increase quantity if it already exists
+      parameters:
+      - description: Add item request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_inventory_dto.AddItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_inventory_dto.ItemActionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Add inventory item
+      tags:
+      - inventory
+  /inventory/items/{item_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an inventory item for the logged-in player
+      parameters:
+      - description: Item ID
+        in: path
+        name: item_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_inventory_dto.ItemActionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Delete inventory item
+      tags:
+      - inventory
+    put:
+      consumes:
+      - application/json
+      description: Update inventory item quantity for the logged-in player
+      parameters:
+      - description: Item ID
+        in: path
+        name: item_id
+        required: true
+        type: string
+      - description: Update item quantity request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_inventory_dto.UpdateItemQuantityRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_inventory_dto.ItemActionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update item quantity
+      tags:
+      - inventory
+  /profile/me:
+    get:
+      consumes:
+      - application/json
+      description: Return the logged-in player's profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_profile_dto.ProfileResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get player profile
+      tags:
+      - profile
+    put:
+      consumes:
+      - application/json
+      description: Update display name and avatar URL
+      parameters:
+      - description: Update profile request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_profile_dto.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_profile_dto.UpdateProfileResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update player profile
+      tags:
+      - profile
+  /profile/xp:
+    post:
+      consumes:
+      - application/json
+      description: Add XP to the logged-in player's profile and auto level-up
+      parameters:
+      - description: Add XP request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_profile_dto.AddXPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_profile_dto.AddXPResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Add XP
+      tags:
+      - profile
+  /save:
+    get:
+      consumes:
+      - application/json
+      description: Return the logged-in player's cloud save data
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_save_dto.GetSaveResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get cloud save
+      tags:
+      - save
+    put:
+      consumes:
+      - application/json
+      description: Replace the logged-in player's cloud save data
+      parameters:
+      - description: Update save request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/game-backend-platform_internal_save_dto.UpdateSaveRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/game-backend-platform_internal_save_dto.UpdateSaveResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update cloud save
+      tags:
+      - save
+securityDefinitions:
+  BearerAuth:
+    description: Backend API for player accounts, profiles, progression, cloud save,
+      and inventory.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
